@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CampusCare | Facilities</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f4;color:#123348;font:16px/1.45 Arial,sans-serif}header{background:#10354a;color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between}header b{font-size:21px}main{max-width:660px;margin:22px auto;padding:0 14px}article{background:white;padding:24px;border-radius:14px;border:1px solid #cadbde}h1{font-size:27px;margin:0 0 10px}p{margin:8px 0 14px}label{display:block;font-weight:bold;margin-top:12px}input,textarea,button{font:inherit;padding:10px;border-radius:6px}input,textarea{display:block;width:100%;border:1px solid #637a84;margin:4px 0}button{cursor:pointer;background:#06675f;color:white;border:0;font-weight:bold;padding:11px 17px}button.alt{background:#e2f2ef;color:#104f51}nav{display:flex;gap:10px;margin:17px 0 0;flex-wrap:wrap}:focus-visible{outline:3px solid #b74a00;outline-offset:3px}#error{color:#9a2316;font-weight:bold}small{display:block;font-size:15px;color:#435c68;margin-top:12px}strong{color:#076459}section{border-top:1px solid #bed0d4;padding:12px 0;overflow-wrap:anywhere}img{max-width:130px;max-height:90px}
+</style>
+<header><b>CampusCare</b>Facilities desk</header>
+<main><article>
+<form id="entry" novalidate><h1 tabindex="-1">Report an issue</h1>
+<p>For routine repairs only. In an emergency, contact campus emergency services directly.</p>
+<label for="place">Location · building and room or outdoor landmark</label><input id="place" required maxlength="100" placeholder="Library, room 204 or north gate, bike racks">
+<label for="detail">What is broken?</label><textarea required id="detail" maxlength="500" rows="2" placeholder="Describe the fault and where to find it."></textarea>
+<label for="photo">Photo (optional)</label><input type="file" id="photo" accept="image/jpeg,image/png" aria-describedby="hint">
+<div id="hint"><button type="button" id="remove" class="alt" hidden>Remove photo</button> JPEG or PNG up to 5 MiB. Avoid faces and ID cards.</div>
+<div role="alert" id="error"></div>
+<nav><button>Review report</button><button class="alt" type="button" id="mine">My reports</button></nav></form>
+<div hidden id="next"></div></article>
+<small>Practice session · Use fictional details. Reloading clears all reports.</small></main>
+<script>
+const $=id=>document.getElementById(id), form=$('entry'), panel=$('next'), saved=[];
+let draft;
+$('photo').onchange=()=>{$('remove').hidden=!$('photo').files.length};
+$('remove').onclick=()=>{$('photo').value='';$('remove').hidden=true;$('error').textContent='';$('photo').focus()};
+form.onreset=()=>{$('remove').hidden=true};
+function edit(){panel.hidden=true;form.hidden=false;$('place').focus()}
+function show(title){form.hidden=true;panel.hidden=false;panel.innerHTML='<h1 tabindex="-1"></h1>';panel.firstChild.textContent=title;panel.firstChild.focus()}
+function add(tag,text,parent=panel){let e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function actions(...items){let nav=add('nav','');items.forEach(([label,fn],i)=>{let b=add('button',label,nav);b.onclick=fn;if(i)b.className='alt'})}
+function card(d){let box=add('section','');if(d.id)add('strong','Reference '+d.id+' · Open — awaiting assignment',box);add('h3',d.where,box);add('p',d.what,box);if(d.photo){let img=add('img','',box);img.src=d.photo;img.alt='Attached issue photo'}}
+function list(){show('My reports');if(!saved.length)add('p','No reports in this session.');saved.forEach(card);actions(['Back to form',edit])}
+$('mine').onclick=list;
+form.onsubmit=e=>{e.preventDefault();$('error').textContent='';
+let where=$('place').value.trim(),what=$('detail').value.trim(),f=$('photo').files[0];
+function fail(id,msg){$('error').textContent=msg;$(id).focus()}
+if(!where)return fail('place','Enter a building and room or an outdoor landmark.');
+if(!what)return fail('detail','Describe the fault.');
+if(f&&(!['image/jpeg','image/png'].includes(f.type)||f.size>5242880))return fail('photo','Choose a JPEG or PNG up to 5 MiB or select Remove photo.');
+draft={where,what,photo:f?URL.createObjectURL(f):null};show('Review report');card(draft);
+actions(['Submit report',()=>{if(draft.id)return;draft.id='FAC-'+(1001+saved.length);saved.unshift(draft);form.reset();show('Report submitted');card(draft);add('p','No technician has been assigned yet. Find this reference in My reports.');actions(['My reports',list],['New report',edit])}],['Edit details',edit])};
+</script></html>

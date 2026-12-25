@@ -1,0 +1,61 @@
+import unittest
+from policy import can_update
+
+class AuthorizationTests(unittest.TestCase):
+    def test_assigned_technician(self):
+        self.assertTrue(can_update("tech", "A", "A"))
+
+    def test_different_technician(self):
+        self.assertFalse(can_update("tech", "B", "A"))
+
+    def test_reporter_with_same_id(self):
+        self.assertFalse(can_update("reporter", "A", "A"))
+
+    def test_missing_ids(self):
+        for value in (None, "", "  "):
+            with self.subTest(value=value):
+                self.assertFalse(can_update("tech", value, value))
+
+def can_update(role, actor, assigned):
+    is_assignee = actor == assigned
+    return role == "tech" and is_assignee
+
+test_assigned_technician (test_policy.AuthorizationTests.test_assigned_technician) ... ok
+test_different_technician (test_policy.AuthorizationTests.test_different_technician) ... ok
+test_missing_ids (test_policy.AuthorizationTests.test_missing_ids) ... 
+  test_missing_ids (test_policy.AuthorizationTests.test_missing_ids) (value=None) ... FAIL
+  test_missing_ids (test_policy.AuthorizationTests.test_missing_ids) (value='') ... FAIL
+  test_missing_ids (test_policy.AuthorizationTests.test_missing_ids) (value='  ') ... FAIL
+test_reporter_with_same_id (test_policy.AuthorizationTests.test_reporter_with_same_id) ... ok
+
+======================================================================
+FAIL: test_missing_ids (test_policy.AuthorizationTests.test_missing_ids) (value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Codex\2026-12-26\p\work\code\test_policy.py", line 17, in test_missing_ids
+    self.assertFalse(can_update("tech", value, value))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_ids (test_policy.AuthorizationTests.test_missing_ids) (value='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Codex\2026-12-26\p\work\code\test_policy.py", line 17, in test_missing_ids
+    self.assertFalse(can_update("tech", value, value))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_ids (test_policy.AuthorizationTests.test_missing_ids) (value='  ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Codex\2026-12-26\p\work\code\test_policy.py", line 17, in test_missing_ids
+    self.assertFalse(can_update("tech", value, value))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+FAILED (failures=3)

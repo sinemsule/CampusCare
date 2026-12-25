@@ -1,0 +1,9 @@
+test_assigned_technician (test_policy.AuthorizationTests.test_assigned_technician) ... ok
+test_different_technician (test_policy.AuthorizationTests.test_different_technician) ... ok
+test_missing_ids (test_policy.AuthorizationTests.test_missing_ids) ... ok
+test_reporter_with_same_id (test_policy.AuthorizationTests.test_reporter_with_same_id) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

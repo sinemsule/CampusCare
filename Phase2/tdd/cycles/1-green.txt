@@ -1,0 +1,16 @@
+import unittest
+from policy import can_update
+
+class AuthorizationTests(unittest.TestCase):
+    def test_assigned_technician(self):
+        self.assertTrue(can_update("tech", "A", "A"))
+
+def can_update(role, actor, assigned):
+    return True
+
+test_assigned_technician (test_policy.AuthorizationTests.test_assigned_technician) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
